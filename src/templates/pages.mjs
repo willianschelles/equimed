@@ -586,7 +586,7 @@ export function software(ctx) {
   const message = `Olá, EquimedPR! Vim pelo site e preciso de um serviço de eletrônica.\n\nEquipamento: \nMarca/modelo: \nSituação: (reparo / firmware / desbloqueio / desenvolvimento)\n`;
   const charger = products.find((p) => p.slug === 'carregador-de-bateria-inteligente');
   const body = `
-${pageHeader(s.heading, s.lead, { eyebrow: 'Reparo, firmware e desenvolvimento', ctx, photoName: s.photo, photos: s.photos, photoAlt: 'Equipamentos eletrônicos atendidos pela EquimedPR' })}
+${pageHeader(s.heading, s.lead, { eyebrow: 'Reparo, firmware e desenvolvimento', ctx, photoName: s.photo, photos: s.photos, photoAlt: 'Equipamentos eletrônicos atendidos pela EquimedPR', photoAlts: s.photoAlts })}
 <section class="section container service-layout">
   <div class="prose">
     ${s.intro.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}

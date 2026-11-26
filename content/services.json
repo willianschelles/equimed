@@ -6,10 +6,10 @@
     "icon": "wrench",
     "title": "Manutenção de equipamentos médicos: Stryker, ConMed, Karl Storz",
     "description": "Assistência técnica independente multimarcas: manutenção de perfuradores, serras, baterias, câmeras, fontes de luz, insufladores, artrobombas e shavers.",
-    "lead": "Assistência técnica independente multimarcas, com avaliação técnica em bancada, orçamento detalhado e garantia do serviço. Stryker, ConMed, Linvatec, Karl Storz e equipamentos nacionais e chineses.",
+    "lead": "Assistência técnica independente multimarcas com avaliação técnica em bancada, orçamento detalhado e garantia do serviço. Stryker, ConMed, Linvatec, Karl Storz, equipamentos nacionais e chineses.",
     "summary": "Corretiva e preventiva por família de equipamento, marca e modelo. Avaliação técnica em bancada e orçamento detalhado antes de qualquer reparo.",
     "intro": [
-      "A EquimedPR mantém equipamentos de ortopedia, videocirurgia, artroscopia e laparoscopia desde 2014. O trabalho é organizado por família de equipamento, porque cada uma tem modos de falha, peças e testes próprios: um perfurador a bateria não se avalia como uma câmera, e uma fonte de luz xenon não se repara como um insuflador.",
+      "A EquimedPR realiza manutenção em equipamentos de ortopedia, videocirurgia, artroscopia e laparoscopia desde 2014. O trabalho é organizado por família de equipamento, porque cada uma tem modos de falha, peças e testes próprios: um perfurador a bateria não se avalia como uma câmera, e uma fonte de luz xenon não se repara como um insuflador.",
       "Somos uma assistência técnica independente. Isso significa que não dependemos da política de peças ou de prazos do fabricante, e que podemos reparar componentes em vez de trocar módulos inteiros quando isso é tecnicamente adequado. Também significa que não somos autorizados nem representantes de nenhuma marca, e dizemos isso com clareza."
     ],
     "process": {
@@ -412,7 +412,7 @@
     "photo": "stryker-system7-conjunto-locacao",
     "photos": [
       "stryker-kit-perfuradores-serras-v2-recorte",
-      "stryker-torre-video-1188-recorte",
+      "stryker-torre-1288-camera-fonte-monitor-recorte",
       "stryker-system8-dupla-serra-baixa-recorte",
       "stryker-system7-serra-angulo-recorte",
       "stryker-system7-carregador-recorte"
@@ -480,7 +480,7 @@
     ],
     "photoAlts": {
       "stryker-kit-perfuradores-serras-v2-recorte": "Kit Stryker: perfuradores e serras System 7 e System 8, carregador com duas baterias e mandril",
-      "stryker-torre-video-1188-recorte": "Torre de vídeo Stryker com monitor e consoles, vista de frente"
+      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
     }
   },
   "venda": {
@@ -528,7 +528,7 @@
     "photo": "stryker-system6-conjunto-recorte",
     "photos": [
       "stryker-serras-geracoes-recorte",
-      "stryker-torre-video-1288-recorte",
+      "stryker-torre-1288-camera-fonte-monitor-recorte",
       "stryker-system8-perfurador-foto-recorte",
       "stryker-kit-perfuradores-serras-v2-recorte",
       "stryker-system7-recorte"
@@ -536,7 +536,7 @@
     "photoAlts": {
       "stryker-kit-perfuradores-serras-v2-recorte": "Kit Stryker: perfuradores e serras System 7 e System 8, carregador com duas baterias e mandril",
       "stryker-serras-geracoes-recorte": "Serras sagitais Stryker de quatro gerações, entre elas System 6, System 7 e System 8, e uma bateria",
-      "stryker-torre-video-1288-recorte": "Torre de vídeo Stryker com monitor e consoles"
+      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
     }
   },
   "software": {
@@ -611,8 +611,11 @@
     "photo": "stryker-core2-kit-recorte",
     "photos": [
       "stryker-core2-kit-recorte",
-      "stryker-torre-video-zoom-recorte",
+      "stryker-torre-1288-camera-fonte-monitor-recorte",
       "canetas-shaver-17-11-recorte"
-    ]
+    ],
+    "photoAlts": {
+      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
+    }
   }
 }
