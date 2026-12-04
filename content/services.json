@@ -412,7 +412,7 @@
     "photo": "stryker-system7-conjunto-locacao",
     "photos": [
       "stryker-kit-perfuradores-serras-v2-recorte",
-      "stryker-torre-1288-camera-fonte-monitor-recorte",
+      "stryker-camera-fonte-monitor-recorte",
       "stryker-system8-dupla-serra-baixa-recorte",
       "stryker-system7-serra-angulo-recorte",
       "stryker-system7-carregador-recorte"
@@ -480,7 +480,7 @@
     ],
     "photoAlts": {
       "stryker-kit-perfuradores-serras-v2-recorte": "Kit Stryker: perfuradores e serras System 7 e System 8, carregador com duas baterias e mandril",
-      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
+      "stryker-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker sobre a fonte de luz, com cabeça de câmera, e monitor cirúrgico"
     }
   },
   "venda": {
@@ -528,7 +528,7 @@
     "photo": "stryker-system6-conjunto-recorte",
     "photos": [
       "stryker-serras-geracoes-recorte",
-      "stryker-torre-1288-camera-fonte-monitor-recorte",
+      "stryker-camera-fonte-monitor-recorte",
       "stryker-system8-perfurador-foto-recorte",
       "stryker-kit-perfuradores-serras-v2-recorte",
       "stryker-system7-recorte"
@@ -536,7 +536,7 @@
     "photoAlts": {
       "stryker-kit-perfuradores-serras-v2-recorte": "Kit Stryker: perfuradores e serras System 7 e System 8, carregador com duas baterias e mandril",
       "stryker-serras-geracoes-recorte": "Serras sagitais Stryker de quatro gerações, entre elas System 6, System 7 e System 8, e uma bateria",
-      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
+      "stryker-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker sobre a fonte de luz, com cabeça de câmera, e monitor cirúrgico"
     }
   },
   "software": {
@@ -611,11 +611,13 @@
     "photo": "stryker-core2-kit-recorte",
     "photos": [
       "stryker-core2-kit-recorte",
-      "stryker-torre-1288-camera-fonte-monitor-recorte",
+      "stryker-camera-fonte-monitor-recorte",
+      "stryker-torre-video-carrinho-recorte",
       "canetas-shaver-17-11-recorte"
     ],
     "photoAlts": {
-      "stryker-torre-1288-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker 1288 HD sobre a fonte de luz X8000, com cabeça de câmera, e monitor cirúrgico Stryker WiSe"
+      "stryker-camera-fonte-monitor-recorte": "Câmera de vídeo Stryker sobre a fonte de luz, com cabeça de câmera, e monitor cirúrgico",
+      "stryker-torre-video-carrinho-recorte": "Torre de videocirurgia Stryker no carrinho: monitor cirúrgico, consoles de vídeo e cabeça de câmera"
     }
   }
 }
