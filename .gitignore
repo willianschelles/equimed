@@ -9,6 +9,7 @@ seo-report.md
 incoming/
 tools/bin/
 .cache/
+.wrangler/
 
 # Private material (this repo is public): internal docs, handoffs, client files
 docs/PROPOSTA.md

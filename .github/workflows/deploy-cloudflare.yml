@@ -1,0 +1,44 @@
+# Builds the production site (real domain, no BASE_PATH) and publishes it to Cloudflare Workers on every push to main.
+# Until the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets exist, the build and the SEO audit still
+# run and the deploy step is skipped, so this workflow can live next to the GitHub Pages one during the transition.
+name: Deploy (Cloudflare)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Tailwind CSS CLI (standalone, pinned)
+        run: tools/setup-tailwind.sh
+      - name: Build (real domain)
+        run: BASE_PATH= npm run build
+      - name: SEO audit (blocks the deploy on any error or warning)
+        run: npm run check:seo
+      - name: Deploy to Cloudflare Workers
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
+      - name: Cloudflare not configured yet
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::Build and audit passed; deploy skipped until CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set."

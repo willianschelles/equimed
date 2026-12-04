@@ -1,63 +1,96 @@
-# Virada do domínio: Heroku → GitHub Pages
+# Virada do domínio: Heroku → Cloudflare
 
-Situação encontrada em 21/10/2026 (`dig`/`whois`):
+Situação em 04/12/2026 (`dig`, `heroku`):
 
 | Item | Hoje |
 |---|---|
 | Registro | Registro.br (status ACTIVE) |
-| Servidores DNS | PointDNS (`*.pointhq.com`), o add-on de DNS do Heroku |
-| `www.equimedpr.com.br` | CNAME → `functional-jaguar-….herokudns.com` (app Django) |
+| Servidores DNS | PointDNS (`*.pointhq.com`), add-on de DNS do app Heroku |
+| `www.equimedpr.com.br` | CNAME → `functional-jaguar-….herokudns.com` (app Heroku `equimedpr`, Django) |
 | `equimedpr.com.br` (sem www) | **sem registro A**: não abre |
-| MX / TXT | nenhum (e-mail é Gmail, nada a migrar) |
+| MX / TXT | nenhum (o e-mail é Gmail, nada a migrar) |
+| Custo atual | dyno Basic + Postgres essential-0, cerca de US$ 12/mês |
 
-Ponto de atenção: a zona DNS vive num add-on do Heroku. Se o app for apagado antes de mover o DNS, o domínio
-sai do ar. Por isso a ordem abaixo começa tirando o DNS do Heroku.
+Destino: **Cloudflare Workers, só arquivos estáticos** (plano Free). Requisições a arquivos estáticos são grátis e
+sem limite, e o serviço entrega 301 reais (arquivo `_redirects`), CDN, HTTPS e o redirecionamento do domínio sem www.
+O DNS sai do Heroku de qualquer forma, porque a zona vive num add-on do app que vai ser apagado.
 
-## Passo a passo (30 min de trabalho, até 24 h de propagação)
+## O que já está pronto no repositório
 
-**1. Levar o DNS para o Registro.br (grátis, fica na conta da EquimedPR).**
-No painel do Registro.br, no domínio `equimedpr.com.br`: *DNS → Alterar servidores DNS → Utilizar DNS do Registro.br*.
-Depois, em *Editar zona*, criar os registros:
+- `wrangler.jsonc`: o Worker `equimedpr`, só com arquivos estáticos (sem código no servidor).
+- `.github/workflows/deploy-cloudflare.yml`: a cada push na `main`, faz o build do domínio real e a auditoria de
+  SEO. Publica na Cloudflare quando os secrets existirem; até lá, só avisa que pulou o deploy.
+- O build gera `dist/_redirects` (301 de todos os 69 endereços do site antigo) e `dist/_headers` (`noindex` no
+  endereço de teste `*.workers.dev` e cabeçalhos básicos de segurança).
+- `tools/verify-deploy.mjs` (`npm run check:deploy`): confere de fora os redirects, o 404, robots, sitemap,
+  cabeçalhos e, no domínio real, os redirecionamentos de sem-www e de http para `https://www`.
+- O backup completo do app Heroku (código, config, banco, imagens do Cloudinary) foi feito em 04/12/2026 e fica
+  fora deste repositório.
 
-| Tipo | Nome | Valor |
-|---|---|---|
-| A | (vazio = apex) | `185.199.108.153` |
-| A | (vazio) | `185.199.109.153` |
-| A | (vazio) | `185.199.110.153` |
-| A | (vazio) | `185.199.111.153` |
-| CNAME | `www` | `willianschelles.github.io` |
+## Passo a passo
 
-Enquanto a propagação não termina (minutos a 24 h), quem ainda resolver pelo PointDNS continua vendo o Heroku;
-quem resolver pelo Registro.br cai no GitHub. Não há janela "fora do ar".
+**1. Conta Cloudflare (plano Free)** com o e-mail da empresa e verificação em duas etapas. Quem vai cuidar do
+site entra como membro (*Manage Account → Members*).
 
-**2. Dizer ao GitHub qual é o domínio.**
-No repositório `willianschelles/equimed`: *Settings → Pages → Custom domain* = `www.equimedpr.com.br` → Save.
-Ou, no terminal: `gh api -X PUT repos/willianschelles/equimed/pages -f cname=www.equimedpr.com.br`.
-O GitHub emite o certificado TLS sozinho em alguns minutos assim que o DNS responder.
+**2. Token e secrets do GitHub.**
+- *My Profile → API Tokens → Create Token*, modelo **Edit Cloudflare Workers**. Em *Account Resources*, a conta
+  da empresa; em *Zone Resources*, *All zones* (o passo 5 liga o domínio ao Worker com esse mesmo token).
+- O *Account ID* aparece em *Workers & Pages*, na coluna da direita.
+- No terminal, dentro do repositório: `gh secret set CLOUDFLARE_API_TOKEN` e `gh secret set CLOUDFLARE_ACCOUNT_ID`.
+- *Actions → Deploy (Cloudflare) → Run workflow*. O primeiro deploy cria o Worker e o endereço de teste
+  `https://equimedpr.<subdominio-da-conta>.workers.dev`.
 
-**3. Ligar a chave no site.**
-Em `content/site.json`, mudar `"publishCname": false` para `true` e dar push na `main`. Isso faz o build gerar o
-arquivo `CNAME`, usar links absolutos (sem o prefixo `/equimed/`) e ativar a auditoria no deploy.
+**3. Testar no endereço de teste.**
+`node tools/verify-deploy.mjs --site https://equimedpr.<subdominio>.workers.dev` precisa terminar com 0 falhas.
+Olhar também no celular. Esse endereço responde com `X-Robots-Tag: noindex`, então o Google não o indexa.
 
-**4. Forçar HTTPS.**
-Quando *Settings → Pages* mostrar "DNS check successful" e o certificado pronto, marcar *Enforce HTTPS*.
+**4. Levar o DNS para a Cloudflare, sem mudar o site.**
+- *Add a domain* → `equimedpr.com.br` → plano Free. Na revisão dos registros importados, deixar **só** o
+  `www` CNAME → `functional-jaguar-jt62cl99qigo9zf7c0x8j835.herokudns.com` em **DNS only** (nuvem cinza), para o
+  Heroku continuar servindo com o próprio certificado. Apagar qualquer outro registro importado.
+- No Registro.br (conta do titular do domínio): *equimedpr.com.br → DNS → Alterar servidores DNS* → os dois
+  servidores que a Cloudflare mostrar.
+- Esperar a zona ficar **Active** na Cloudflare (minutos a 24 h). Nada muda para quem visita: o DNS antigo e o
+  novo apontam para o mesmo Heroku.
 
-**5. Conferir.**
-`https://www.equimedpr.com.br/`, `https://equimedpr.com.br/` (deve redirecionar para www), um endereço antigo como
-`https://www.equimedpr.com.br/about` (deve cair em `/sobre/`), e `https://www.equimedpr.com.br/sitemap.xml`.
-Rodar `npm run check:seo:live` ou *Actions → SEO monitor → Run workflow*.
+**5. Virada (minutos; de preferência à noite).**
+1. Cloudflare → *DNS*: apagar o CNAME `www` que aponta para o Heroku.
+2. Em `wrangler.jsonc`, descomentar `routes` e mudar `workers_dev` para `false`. Push na `main`: o deploy liga
+   `www.equimedpr.com.br` ao Worker e cria o registro DNS e o certificado. O `www` fica fora do ar só entre o
+   item 1 e o fim desse deploy (1 a 2 minutos). Se o deploy recusar o domínio por falta de permissão do token,
+   o mesmo resultado sai pelo painel: *Workers & Pages → equimedpr → Settings → Domains & Routes → Add →
+   Custom domain* → `www.equimedpr.com.br`.
+3. Domínio sem www: em *DNS*, criar `AAAA` `@` → `100::` **Proxied** (nuvem laranja; é um endereço reservado,
+   a Cloudflare responde antes). Em *Rules → Redirect Rules → Create rule*, escolher *Custom filter expression*:
+   - expressão: `(http.host eq "equimedpr.com.br")`
+   - URL de destino *Dynamic*: `concat("https://www.equimedpr.com.br", http.request.uri.path)`
+   - status 301, *Preserve query string* marcado.
+4. *SSL/TLS → Edge Certificates*: ligar **Always Use HTTPS**.
 
-**6. Só então desligar o Heroku.**
-Depois de 48 h com o novo site respondendo, desativar os dynos e, se quiser, apagar o app. O add-on PointDNS
-vai junto, sem efeito porque o DNS já estará no Registro.br.
+**6. Conferir.**
+`npm run check:deploy` (0 falhas) e `npm run check:seo:live`. No navegador: `https://www.equimedpr.com.br/`,
+`https://equimedpr.com.br/` (vai para o www) e um endereço antigo como `https://www.equimedpr.com.br/about`
+(vai para `/sobre/`).
 
-## Depois da virada
+**7. Google.**
+- Search Console: *Adicionar propriedade → Domínio* → `equimedpr.com.br`. A verificação é um registro TXT, que a
+  Cloudflare adiciona sozinha se for autorizada na tela do Google. Enviar o sitemap
+  `https://www.equimedpr.com.br/sitemap.xml` e pedir a inspeção da home.
+- Google Business Profile: conferir se o site é `https://www.equimedpr.com.br/`.
 
-Search Console (propriedade `www.equimedpr.com.br`, enviar o sitemap), Google Business Profile, e os IDs de GA4 e
-Meta em `content/site.json`.
+**8. Desligar o Heroku (depois de uma semana estável).**
+- `heroku maintenance:on -a equimedpr` e `heroku ps:scale web=0 -a equimedpr` (o custo do dyno para aqui).
+- Sem pendências, `heroku apps:destroy -a equimedpr --confirm equimedpr`. Os add-ons (Postgres, PointDNS,
+  Cloudinary, SendGrid) são apagados junto, e as credenciais deles deixam de valer. Se o mesmo usuário ou senha
+  do SendGrid ou do Cloudinary for usado em outro lugar, trocar lá também.
+
+**9. GitHub.**
+Apagar `.github/workflows/deploy.yml` (GitHub Pages), desligar *Settings → Pages* e tornar o repositório privado.
+Depois disso, o `BASE_PATH` e o `publishCname` do build só servem para o preview local e podem sair.
 
 ## Se algo der errado
 
-- Reverter é trocar os servidores DNS de volta para os do PointDNS no Registro.br (enquanto o app Heroku existir).
-- O preview `https://willianschelles.github.io/equimed/` passa a redirecionar para o domínio assim que o custom
-  domain for configurado; isso é esperado.
+- Até o passo 4 inclusive, nada muda para quem visita.
+- Depois do passo 5: recriar o CNAME `www` → `functional-jaguar-….herokudns.com` (DNS only) e tirar o domínio do
+  Worker (*Workers & Pages → equimedpr → Settings → Domains & Routes*). O Heroku continua no ar até o passo 8.
+- Em último caso, voltar os servidores DNS para os do PointDNS no Registro.br, enquanto o app Heroku existir.

@@ -14,6 +14,7 @@
     "dev": "npm run build && npm run serve",
     "check:seo": "node tools/seo-audit.mjs --dir dist --strict",
     "check:seo:live": "node tools/seo-audit.mjs --site https://www.equimedpr.com.br --psi",
+    "check:deploy": "node tools/verify-deploy.mjs",
     "check:lighthouse": "npx --yes @lhci/cli@0.15.x autorun",
     "check": "npm run build && npm run check:seo",
     "images": "tools/optimize-images.sh"

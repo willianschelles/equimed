@@ -1,0 +1,15 @@
+// Cloudflare Workers, static assets only (no Worker script): every request is a free static-asset request.
+// Deployed by .github/workflows/deploy-cloudflare.yml from a production build (no BASE_PATH).
+// Old-site 301s come from dist/_redirects, extra headers from dist/_headers (both written by build.mjs).
+// Domain switch (docs/DNS-CUTOVER.md, step 5): uncomment "routes" and set "workers_dev" to false.
+{
+  "name": "equimedpr",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true
+  // "routes": [{ "pattern": "www.equimedpr.com.br", "custom_domain": true }]
+}

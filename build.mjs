@@ -191,13 +191,34 @@ if (site.publishCname) writeFileSync(join(out, 'CNAME'), new URL(site.url).host 
 writeFileSync(join(out, '.nojekyll'), '');
 // Real 301s for hosts that read a _redirects file (Cloudflare). Sources are percent-encoded as browsers send them
 // (spaces, accents, quotes); each old address is listed with and without the trailing slash.
+// The first line keeps the Search Console file at 200: Cloudflare otherwise answers /x.html with a 307 to /x.
+const verification = `google${site.googleSiteVerification}`;
 if (!basePath)
   writeFileSync(
     join(out, '_redirects'),
-    Object.entries(redirects)
-      .flatMap(([from, [to]]) => [`${encodeURI(from)} ${to} 301`, `${encodeURI(from)}/ ${to} 301`])
-      .join('\n') + '\n',
+    [
+      `/${verification}.html /${verification} 200`,
+      ...Object.entries(redirects).flatMap(([from, [to]]) => [`${encodeURI(from)} ${to} 301`, `${encodeURI(from)}/ ${to} 301`]),
+    ].join('\n') + '\n',
   );
-writeFileSync(join(out, `google${site.googleSiteVerification}.html`), `google-site-verification: google${site.googleSiteVerification}.html\n`);
+// Cloudflare: the *.workers.dev test address serves the same pages as the domain, so it carries noindex;
+// .assetsignore keeps the GitHub Pages marker out of the upload (_redirects and _headers are never served).
+if (!basePath) {
+  writeFileSync(
+    join(out, '_headers'),
+    [
+      'https://:version.:subdomain.workers.dev/*',
+      '  X-Robots-Tag: noindex',
+      '',
+      '/*',
+      '  X-Content-Type-Options: nosniff',
+      '  Referrer-Policy: strict-origin-when-cross-origin',
+      '  X-Frame-Options: SAMEORIGIN',
+      '',
+    ].join('\n'),
+  );
+  writeFileSync(join(out, '.assetsignore'), '.nojekyll\n');
+}
+writeFileSync(join(out, `${verification}.html`), `google-site-verification: ${verification}.html\n`);
 
 console.log(`Built ${registry.length} pages into dist/ (${urls.length} in sitemap, ${registry.length - urls.length - 1} redirects)${basePath ? ` with BASE_PATH=${basePath}` : ''}.`);

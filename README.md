@@ -3,7 +3,7 @@
 Site institucional da **EquimedPR** (EquimedPR Soluções Médicas Ltda., Curitiba, PR): assistência técnica independente multimarcas. Versão 2 (2026): site estático,
 HTML e CSS puros, sem frameworks nem dependências de runtime. Substitui o app Django/Heroku de 2018.
 
-- Produção: https://www.equimedpr.com.br (GitHub Pages, publicado pelo workflow `Deploy`)
+- Produção: https://www.equimedpr.com.br (Cloudflare Workers, publicado pelo workflow `Deploy (Cloudflare)`)
 - Edição de conteúdo sem programar: [docs/CONTENT-EDITING.md](docs/CONTENT-EDITING.md)
 
 ## Linguagem visual (v4, out/2026)
@@ -27,32 +27,32 @@ src/styles/      <- main.css (cascade layers, custom properties, container queri
 src/scripts/     <- main.js (progressive enhancement: consentimento + GA4/Meta, eventos de lead, formulário -> WhatsApp/e-mail)
 src/assets/      <- imagens WebP (produtos, fotos de ambiente), fontes woff2 (IBM Plex Sans/Mono), logo SVG, favicon, OG image
 build.mjs        <- gerador estático (Node >= 20, zero dependências) -> dist/
-tools/           <- seo-audit.mjs (robô), serve.mjs (preview), optimize-images.sh, clean-product-photos.py
-.github/         <- deploy (Pages), ci (PR), seo-monitor (mensal)
+tools/           <- seo-audit.mjs (robô), verify-deploy.mjs (confere o site publicado), serve.mjs (preview), optimize-images.sh, clean-product-photos.py
+wrangler.jsonc   <- configuração do Worker na Cloudflare (só arquivos estáticos)
+.github/         <- deploy-cloudflare (produção), deploy (preview no GitHub Pages até a virada), ci (PR), seo-monitor (mensal)
 ```
 
 ```sh
 npm run dev          # build + preview em http://localhost:8787
 npm run check        # build + auditoria SEO do build (falha se houver erro)
 npm run check:seo:live   # auditoria do site no ar + PageSpeed Insights
+npm run check:deploy     # redirects antigos, 404, robots, sitemap e domínio do site no ar (requer BASE_PATH= npm run build)
 ```
 
 Não há `npm install`. Antes do primeiro build, rode `npm run setup` (baixa o Tailwind standalone). O Lighthouse CI roda via `npx` apenas no CI.
 
 ## Publicação
 
-Roteiro completo da virada Heroku → GitHub Pages (DNS no Registro.br, ordem segura, verificação): [docs/DNS-CUTOVER.md](docs/DNS-CUTOVER.md).
+Push na branch `main` → workflow **Deploy (Cloudflare)**: build do domínio real, auditoria de SEO (bloqueia o
+deploy se houver erro ou atenção) e publicação no Worker `equimedpr` da Cloudflare. Os secrets
+`CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` habilitam a publicação; sem eles, o workflow só faz o build e a
+auditoria.
 
-Push na branch `main` → workflow **Deploy** → GitHub Pages. Enquanto `publishCname` for `false` em
-`content/site.json`, o site fica no endereço de preview `https://willianschelles.github.io/equimed/`.
-Para virar a chave do domínio: (1) ajuste o DNS abaixo, (2) mude `publishCname` para `true`, (3) push.
+O build sem `BASE_PATH` gera também `dist/_redirects` (301 dos endereços do site antigo) e `dist/_headers`.
 
-| Tipo  | Nome | Valor |
-|-------|------|-------|
-| CNAME | www  | `willianschelles.github.io` |
-| A     | @    | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
-
-Depois, em *Settings → Pages*: Source = GitHub Actions, Custom domain = `www.equimedpr.com.br`, marcar *Enforce HTTPS*.
+Até a virada do domínio, o workflow **Deploy** continua publicando o preview em
+`https://willianschelles.github.io/equimed/` (com `noindex`). Roteiro completo da virada Heroku → Cloudflare
+(ordem segura, verificação, desligamento do Heroku): [docs/DNS-CUTOVER.md](docs/DNS-CUTOVER.md).
 
 ## Futuro backend
 
