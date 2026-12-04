@@ -2,6 +2,7 @@
   {
     "slug": "stryker",
     "name": "Stryker",
+    "legacyName": "Stryker",
     "logo": "stryker",
     "focus": true,
     "lead": "Perfuradores e serras System 5, 6, 7 e 8, baterias e carregadores, câmeras 1488, 1588 e 1688, fontes L9000 e L10, insufladores Pneumosure e Core, artrobombas e shavers Core e CrossFire.",
@@ -66,6 +67,7 @@
   {
     "slug": "karl-storz",
     "name": "Karl Storz",
+    "legacyName": "Storz",
     "logo": "karl-storz",
     "focus": true,
     "lead": "Câmeras TELECAM, IMAGE1 HUB e IMAGE1 S, fontes Xenon Nova e Power LED, monitores WideView, insufladores Endoflator e Thermoflator, Arthropump Power e Unidrive.",
@@ -111,6 +113,7 @@
   {
     "slug": "smith-nephew",
     "name": "Smith & Nephew",
+    "legacyName": "Smith@nephew",
     "logo": "smith-nephew",
     "focus": false,
     "lead": "Câmeras Dyonics 560P, fontes 300XL e 500XL, artrobombas Access 25, insufladores e shavers Dyonics Power.",
@@ -125,6 +128,7 @@
   {
     "slug": "richard-wolf",
     "name": "Richard Wolf",
+    "legacyName": "Richard Wolf",
     "logo": "richard-wolf",
     "focus": false,
     "lead": "Câmeras, fontes de luz e insufladores Richard Wolf.",
@@ -137,6 +141,7 @@
   {
     "slug": "olympus",
     "name": "Olympus",
+    "legacyName": "Olympus",
     "logo": "olympus",
     "focus": false,
     "lead": "Câmeras, fontes de luz e insufladores Olympus para videocirurgia.",
@@ -149,6 +154,7 @@
   {
     "slug": "nds",
     "name": "NDS Surgical Imaging",
+    "legacyName": "NDS",
     "logo": "nds",
     "focus": false,
     "lead": "Monitores cirúrgicos Radiance e EndoVue.",
@@ -159,6 +165,7 @@
   {
     "slug": "sony",
     "name": "Sony",
+    "legacyName": "Sony",
     "logo": "sony",
     "focus": false,
     "lead": "Monitores de grau médico Sony.",
@@ -169,6 +176,7 @@
   {
     "slug": "pentax",
     "name": "Pentax",
+    "legacyName": "Pentax",
     "logo": "pentax",
     "focus": false,
     "lead": "Processadores e fontes de luz Pentax.",
@@ -180,6 +188,7 @@
   {
     "slug": "fujinon",
     "name": "Fujinon",
+    "legacyName": "Fujinon",
     "logo": "fujinon",
     "focus": false,
     "lead": "Processadores e fontes de luz Fujinon.",
@@ -191,6 +200,7 @@
   {
     "slug": "arthrex",
     "name": "Arthrex",
+    "legacyName": "Arthrex",
     "logo": "arthrex",
     "focus": false,
     "lead": "Câmeras, fontes de luz, artrobombas e shavers Arthrex.",
@@ -204,6 +214,7 @@
   {
     "slug": "arthrocare",
     "name": "ArthroCare",
+    "legacyName": "ArthoCare",
     "logo": "arthrocare",
     "focus": false,
     "lead": "Consoles ArthroCare para artroscopia.",
@@ -214,6 +225,7 @@
   {
     "slug": "gyrus-acmi",
     "name": "Gyrus ACMI",
+    "legacyName": "Gyrus Acmi",
     "logo": "gyrus-acmi",
     "focus": false,
     "lead": "Fontes de luz e câmeras Gyrus ACMI.",
@@ -225,6 +237,7 @@
   {
     "slug": "hall",
     "name": "Hall Surgical",
+    "legacyName": "Hall",
     "logo": "hall",
     "focus": false,
     "lead": "Perfuradores e serras Hall (ConMed).",
@@ -236,6 +249,7 @@
   {
     "slug": "microaire",
     "name": "MicroAire",
+    "legacyName": "MicroAire",
     "logo": "microaire",
     "focus": false,
     "lead": "Perfuradores e serras MicroAire.",
@@ -247,6 +261,7 @@
   {
     "slug": "aesculap",
     "name": "Aesculap",
+    "legacyName": "Aesculap",
     "logo": "aesculap",
     "focus": false,
     "lead": "Motores e perfuradores Aesculap.",
@@ -258,6 +273,7 @@
   {
     "slug": "zimmer",
     "name": "Zimmer",
+    "legacyName": "Zimmer",
     "logo": "zimmer",
     "focus": false,
     "lead": "Perfuradores e serras Zimmer.",
@@ -269,6 +285,7 @@
   {
     "slug": "biomet",
     "name": "Biomet",
+    "legacyName": "Biomet",
     "logo": "biomet",
     "focus": false,
     "lead": "Perfuradores e serras Biomet.",
@@ -280,6 +297,7 @@
   {
     "slug": "ethicon",
     "name": "Ethicon",
+    "legacyName": "Ethicon",
     "logo": "ethicon",
     "focus": false,
     "lead": "Geradores e consoles Ethicon.",
@@ -288,6 +306,7 @@
   {
     "slug": "valleylab",
     "name": "Valleylab",
+    "legacyName": "Valleylab",
     "logo": "valleylab",
     "focus": false,
     "lead": "Geradores de eletrocirurgia Valleylab.",

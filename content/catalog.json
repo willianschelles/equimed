@@ -147,7 +147,7 @@
       "brandSlug": "nds",
       "family": "monitores-cirurgicos",
       "image": "nds-monitor-26-radiance-g2",
-      "legacyName": null,
+      "legacyName": "NDS Monitor de Vídeo 26\"",
       "condition": "seminovo",
       "services": [
         "manutencao",
@@ -199,7 +199,7 @@
       "brandSlug": "nds",
       "family": "monitores-cirurgicos",
       "image": "nds-monitor-19-endovue",
-      "legacyName": null,
+      "legacyName": "NDS Monitor de Vídeo 19\"",
       "condition": "seminovo",
       "services": [
         "manutencao",

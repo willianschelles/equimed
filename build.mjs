@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import { layout } from './src/templates/layout.mjs';
 import * as pages from './src/templates/pages.mjs';
-import { imageSize, familyUrl, productUrl } from './src/templates/helpers.mjs';
+import { imageSize, familyUrl, productUrl, brandUrl } from './src/templates/helpers.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 // BASE_PATH="/equimed" rewrites root-relative links for a GitHub Pages *project* preview URL.
@@ -149,11 +149,13 @@ const redirects = {
   '/especialidades/ortopedia-trauma/serras': [familyUrl(fam('perfuradores-e-serras')), 'Perfuradores e serras'],
   '/especialidades/ortopedia-trauma/carregadores': [familyUrl(fam('baterias-e-carregadores')), 'Baterias e carregadores'],
 };
-// Names containing a double quote (two NDS monitors) cannot be file names on every platform; they fall to the 404 page.
 redirects['/software'] = ['/eletronica/', 'Eletrônica'];   // renamed 17/11: the solution is electronics, software is part of it
 redirects['/produtos/stryker-camera-1488hd'] = ['/produtos/stryker-camera-1288hd/', 'Câmera de vídeo Stryker 1288 HD'];   // renamed 09/11: the unit is a 1288 HD
-for (const p of products) if (p.legacyName && !p.legacyName.includes('"')) redirects[`/products/${p.legacyName}`] = [productUrl(p), p.name];
-for (const [from, [to, name]] of Object.entries(redirects)) add(`${from}/`, pages.redirect(ctx, to, name), { sitemap: false });
+for (const b of brands) if (b.legacyName) redirects[`/brands/${b.legacyName}`] = [brandUrl(b), b.name];
+for (const p of products) if (p.legacyName) redirects[`/products/${p.legacyName}`] = [productUrl(p), p.name];
+// HTML stubs (meta refresh) work on any static host. Names with a double quote (two NDS monitors) cannot be file names on
+// every platform, so those get only the real 301 in _redirects below.
+for (const [from, [to, name]] of Object.entries(redirects)) if (!from.includes('"')) add(`${from}/`, pages.redirect(ctx, to, name), { sitemap: false });
 
 // Emit.
 rmSync(out, { recursive: true, force: true });
@@ -187,6 +189,15 @@ writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${si
 // otherwise the *.github.io preview redirects to the old host.
 if (site.publishCname) writeFileSync(join(out, 'CNAME'), new URL(site.url).host + '\n');
 writeFileSync(join(out, '.nojekyll'), '');
+// Real 301s for hosts that read a _redirects file (Cloudflare). Sources are percent-encoded as browsers send them
+// (spaces, accents, quotes); each old address is listed with and without the trailing slash.
+if (!basePath)
+  writeFileSync(
+    join(out, '_redirects'),
+    Object.entries(redirects)
+      .flatMap(([from, [to]]) => [`${encodeURI(from)} ${to} 301`, `${encodeURI(from)}/ ${to} 301`])
+      .join('\n') + '\n',
+  );
 writeFileSync(join(out, `google${site.googleSiteVerification}.html`), `google-site-verification: google${site.googleSiteVerification}.html\n`);
 
 console.log(`Built ${registry.length} pages into dist/ (${urls.length} in sitemap, ${registry.length - urls.length - 1} redirects)${basePath ? ` with BASE_PATH=${basePath}` : ''}.`);
