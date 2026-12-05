@@ -129,6 +129,9 @@ const redirects = {
   '/products/STAHL Access': ['/equipamentos/', 'Equipamentos'],
   '/products/STAHL caixa de esterilização  para instrumentos': ['/equipamentos/', 'Equipamentos'],
   '/products/STAHL Acessórios de limpeza': ['/equipamentos/', 'Equipamentos'],
+  // In the old database but never linked on the old site (no category); covered in case an address was shared.
+  '/products/Cabo de fibra óptica': [productUrl(products.find((p) => p.slug === 'stahl-cabo-de-fibra-optica')), 'Cabo de fibra óptica para fonte de luz'],
+  '/products/Lâmpadas PE300BF': [productUrl(products.find((p) => p.slug === 'lampadas-p3300bf')), 'Lâmpadas xenon e HTI P3300BF'],
   '/servicos': ['/manutencao/', 'Manutenção'],
   '/servicos/manutencao': ['/manutencao/', 'Manutenção'],
   '/servicos/locacao': ['/locacao/', 'Locação'],
