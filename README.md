@@ -27,14 +27,14 @@ src/styles/      <- main.css (cascade layers, custom properties, container queri
 src/scripts/     <- main.js (progressive enhancement: consentimento + GA4/Meta, eventos de lead, formulário -> WhatsApp/e-mail)
 src/assets/      <- imagens WebP (produtos, fotos de ambiente), fontes woff2 (IBM Plex Sans/Mono), logo SVG, favicon, OG image
 build.mjs        <- gerador estático (Node >= 20, zero dependências) -> dist/
-tools/           <- seo-audit.mjs (robô), verify-deploy.mjs (confere o site publicado), serve.mjs (preview), optimize-images.sh, clean-product-photos.py
+tools/           <- seo-audit.mjs (robô), link-audit.mjs (cada link leva ao produto/marca/família certos), verify-deploy.mjs (confere o site publicado), serve.mjs (preview), optimize-images.sh, clean-product-photos.py
 wrangler.jsonc   <- configuração do Worker na Cloudflare (só arquivos estáticos)
 .github/         <- deploy-cloudflare (produção), deploy (preview no GitHub Pages até a virada), ci (PR), seo-monitor (mensal)
 ```
 
 ```sh
 npm run dev          # build + preview em http://localhost:8787
-npm run check        # build + auditoria SEO do build (falha se houver erro)
+npm run check        # build + auditoria SEO + auditoria de links do build (falha se houver erro)
 npm run check:seo:live   # auditoria do site no ar + PageSpeed Insights
 npm run check:deploy     # redirects antigos, 404, robots, sitemap e domínio do site no ar (requer BASE_PATH= npm run build)
 ```

@@ -21,6 +21,8 @@ jobs:
       - run: npm run build
       - name: SEO audit (build)
         run: node tools/seo-audit.mjs --dir dist --strict --out seo-report.md
+      - name: Link audit (right product, brand, family and photo behind each link)
+        run: npm run check:links
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun
       - name: Upload reports
