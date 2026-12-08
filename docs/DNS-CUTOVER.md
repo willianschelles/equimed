@@ -29,12 +29,14 @@ O DNS sai do Heroku de qualquer forma, porque a zona vive num add-on do app que 
 
 ## Passo a passo
 
-**1. Conta Cloudflare (plano Free)** com o e-mail da empresa e verificação em duas etapas. Quem vai cuidar do
-site entra como membro (*Manage Account → Members*).
+**1. Conta Cloudflare (plano Free)** com o e-mail da empresa e verificação em duas etapas. Um site futuro de
+outra empresa vai para outra conta do mesmo login (*Create Account* no seletor de contas), com o próprio token.
+Quem vai cuidar do site entra como membro (*Manage Account → Members*).
 
 **2. Token e secrets do GitHub.**
 - *My Profile → API Tokens → Create Token*, modelo **Edit Cloudflare Workers**. Em *Account Resources*, a conta
-  da empresa; em *Zone Resources*, *All zones* (o passo 5 liga o domínio ao Worker com esse mesmo token).
+  deste site; em *Zone Resources*, *All zones from an account* → essa mesma conta (o passo 5 liga o domínio ao
+  Worker com esse token, que não alcança os domínios de outras contas).
 - O *Account ID* aparece em *Workers & Pages*, na coluna da direita.
 - No terminal, dentro do repositório: `gh secret set CLOUDFLARE_API_TOKEN` e `gh secret set CLOUDFLARE_ACCOUNT_ID`.
 - *Actions → Deploy (Cloudflare) → Run workflow*. O primeiro deploy cria o Worker e o endereço de teste
@@ -60,6 +62,8 @@ Olhar também no celular. Esse endereço responde com `X-Robots-Tag: noindex`, e
    item 1 e o fim desse deploy (1 a 2 minutos). Se o deploy recusar o domínio por falta de permissão do token,
    o mesmo resultado sai pelo painel: *Workers & Pages → equimedpr → Settings → Domains & Routes → Add →
    Custom domain* → `www.equimedpr.com.br`.
+Os itens 3 e 4 não mexem no `www` e podem ser feitos antes da virada, assim que a zona estiver Active: o domínio
+sem www passa a redirecionar para o `www`, que ainda é o Heroku.
 3. Domínio sem www: em *DNS*, criar `AAAA` `@` → `100::` **Proxied** (nuvem laranja; é um endereço reservado,
    a Cloudflare responde antes). Em *Rules → Redirect Rules → Create rule*, escolher *Custom filter expression*:
    - expressão: `(http.host eq "equimedpr.com.br")`

@@ -1,7 +1,8 @@
 // Cloudflare Workers, static assets only (no Worker script): every request is a free static-asset request.
 // Deployed by .github/workflows/deploy-cloudflare.yml from a production build (no BASE_PATH).
 // Old-site 301s come from dist/_redirects, extra headers from dist/_headers (both written by build.mjs).
-// Domain switch (docs/DNS-CUTOVER.md, step 5): uncomment "routes" and set "workers_dev" to false.
+// Serves www.equimedpr.com.br as a Custom Domain (docs/DNS-CUTOVER.md, step 5). The apex redirects to www through a
+// Redirect Rule in the Cloudflare dashboard. The workers.dev test address is off.
 {
   "name": "equimedpr",
   "compatibility_date": "2026-12-01",
@@ -10,6 +11,6 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "workers_dev": true
-  // "routes": [{ "pattern": "www.equimedpr.com.br", "custom_domain": true }]
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.equimedpr.com.br", "custom_domain": true }]
 }
