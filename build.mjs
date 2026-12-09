@@ -200,12 +200,26 @@ writeFileSync(join(out, '.nojekyll'), '');
 // The old site was verified two ways, and both stay: the meta tag (googleSiteVerification, in the layout) and this
 // HTML file (googleVerificationFile).
 const verification = site.googleVerificationFile;
+// Any other address under an old Django route (an internal search, or a category, brand or product the crawl never
+// saw) lands on the closest section instead of a 404. Splat rules go last: Cloudflare applies the top-most match, so
+// every exact rule above still wins.
+const oldRouteFallbacks = [
+  ['/speciality', '/equipamentos/'],
+  ['/speciality/', '/equipamentos/'],
+  ['/email', '/contato/'],
+  ['/email/', '/contato/'],
+  ['/speciality/*', '/equipamentos/'],
+  ['/products/*', '/equipamentos/'],
+  ['/search/*', '/equipamentos/'],
+  ['/brands/*', '/marcas/'],
+];
 if (!basePath)
   writeFileSync(
     join(out, '_redirects'),
     [
       `/${verification}.html /${verification} 200`,
       ...Object.entries(redirects).flatMap(([from, [to]]) => [`${encodeURI(from)} ${to} 301`, `${encodeURI(from)}/ ${to} 301`]),
+      ...oldRouteFallbacks.map(([from, to]) => `${from} ${to} 301`),
     ].join('\n') + '\n',
   );
 // Cloudflare: the *.workers.dev test address serves the same pages as the domain, so it carries noindex;

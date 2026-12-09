@@ -49,7 +49,8 @@ async function pool(items, fn, size = 8) {
 const rules = readFileSync(redirectsFile, 'utf8').trim().split('\n').map((l) => l.split(' '));
 const targets = new Set(rules.map(([, to]) => to));
 await pool(rules, async ([from, to, code]) => {
-  const url = base + from;
+  // A splat rule (/search/*) is tested with a made-up address under it.
+  const url = base + from.replace('*', 'endereco-antigo-qualquer');
   const r = await get(url);
   // A 200 rule is a rewrite (same address, other file); the rest must be one 301 hop to the new page.
   const ok = code === '200' ? r.status === 200 && !r.headers.get('location') : String(r.status) === code && same(r.headers.get('location'), url, to);
