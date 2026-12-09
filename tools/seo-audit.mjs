@@ -52,6 +52,8 @@ const RULES = {
   '404-status': { sev: 'warn', title: 'URL inexistente não devolve status 404', why: 'Se tudo devolve 200, o Google indexa lixo e páginas inexistentes.', fix: 'Confira se dist/404.html existe; a Cloudflare o usa por causa de not_found_handling em wrangler.jsonc.' },
   'psi-score': { sev: 'warn', title: 'Pontuação do PageSpeed Insights abaixo da meta', why: 'Performance, acessibilidade, boas práticas e SEO abaixo de 90 (mobile) costumam indicar regressão.', fix: 'Abra o link do PageSpeed no relatório; ele lista as correções sugeridas. Para imagens, use tools/optimize-images.sh.' },
   'html-size': { sev: 'warn', title: 'HTML muito grande (> 300 KB)', why: 'Páginas pesadas demoram a carregar no celular.', fix: 'Reduza conteúdo inline ou divida a página.' },
+  'favicon-missing': { sev: 'warn', title: 'Sem favicon que o Google aceite', why: 'Sem um ícone .ico (ou PNG em múltiplo de 48 px) declarado na home e em /favicon.ico, o Google mostra um globo cinza no lugar do logo nos resultados.', fix: 'Ícones em src/assets/img/site/ (favicon.ico, favicon-192.png), declarados em src/templates/layout.mjs; o build copia o .ico para a raiz.' },
+  'site-name-missing': { sev: 'warn', title: 'Home sem o nome do site nos dados estruturados (WebSite)', why: 'Sem ele, o Google mostra o domínio (equimedpr.com.br) em vez do nome da empresa acima de cada resultado.', fix: 'websiteJsonLd em src/templates/layout.mjs (só na home).' },
   'stale-content': { sev: 'info', title: 'Sitemap sem alteração há mais de 180 dias', why: 'Sites sem atualização perdem relevância aos poucos. Uma novidade, produto ou FAQ por trimestre já ajuda.', fix: 'Adicione um produto em content/catalog.json ou atualize um texto em content/pages.json e publique.' },
 };
 
@@ -110,6 +112,22 @@ if (lastmods.length && Date.now() - Math.max(...lastmods) > 180 * 864e5) add('st
 
 const robots = await load('/robots.txt');
 if (robots.status !== 200 || !/sitemap:/i.test(robots.text)) add('robots-missing', '/robots.txt');
+
+// What Google shows above each result: the favicon and the site name, both read from the home page.
+const home = await load('/');
+const rasterIcon = tags(home.text, 'link')
+  .filter((t) => /(^|\s)icon(\s|$)/i.test(attr(t, 'rel') ?? ''))
+  .some((t) => /\.ico$/i.test(attr(t, 'href') ?? '') || (/\.png$/i.test(attr(t, 'href') ?? '') && Number(attr(t, 'sizes')?.split('x')[0]) % 48 === 0));
+if (!rasterIcon || !(await exists('/favicon.ico'))) add('favicon-missing', '/');
+const homeNodes = [...home.text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => {
+  try {
+    const d = JSON.parse(m[1]);
+    return d['@graph'] ?? [d];
+  } catch {
+    return [];
+  }
+});
+if (!homeNodes.some((n) => n['@type'] === 'WebSite' && n.name)) add('site-name-missing', '/');
 
 if (!dir) {
   const host = new URL(base).host;

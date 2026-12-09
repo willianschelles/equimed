@@ -170,6 +170,8 @@ for (const { path, page } of registry) {
 }
 
 cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+// Browsers and Google also ask for /favicon.ico at the root, whatever the page declares.
+cpSync(join(root, 'src/assets/img/site/favicon.ico'), join(out, 'favicon.ico'));
 writeFileSync(join(out, 'assets/site.webmanifest'), withBase(readFileSync(join(root, 'src/assets/site.webmanifest'), 'utf8')).replace(/"start_url": "\/"/, `"start_url": "${basePath || '/'}"`));
 mkdirSync(join(out, 'assets/css'), { recursive: true });
 cpSync(cssOut, join(out, 'assets/css/main.css'));
@@ -195,7 +197,9 @@ writeFileSync(join(out, '.nojekyll'), '');
 // Real 301s for hosts that read a _redirects file (Cloudflare). Sources are percent-encoded as browsers send them
 // (spaces, accents, quotes); each old address is listed with and without the trailing slash.
 // The first line keeps the Search Console file at 200: Cloudflare otherwise answers /x.html with a 307 to /x.
-const verification = `google${site.googleSiteVerification}`;
+// The old site was verified two ways, and both stay: the meta tag (googleSiteVerification, in the layout) and this
+// HTML file (googleVerificationFile).
+const verification = site.googleVerificationFile;
 if (!basePath)
   writeFileSync(
     join(out, '_redirects'),

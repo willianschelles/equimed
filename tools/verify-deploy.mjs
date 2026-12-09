@@ -73,8 +73,13 @@ const robots = await get(`${base}/robots.txt`);
 check(robots.status === 200 && (await robots.text()).includes(`Sitemap: ${site.url}/sitemap.xml`), 'robots.txt com o sitemap');
 const sitemap = await get(`${base}/sitemap.xml`);
 check(sitemap.status === 200 && (await sitemap.text()).includes(`<loc>${site.url}/</loc>`), 'sitemap.xml');
-const verification = await get(`${base}/google${site.googleSiteVerification}.html`);
-check(verification.status === 200, 'arquivo de verificação do Google', `veio ${verification.status}`);
+const verificationFile = `${site.googleVerificationFile}.html`;
+const verification = await get(`${base}/${verificationFile}`);
+check(
+  verification.status === 200 && (await verification.text()).includes(`google-site-verification: ${verificationFile}`),
+  'arquivo de verificação do Google',
+  `veio ${verification.status}`,
+);
 const missing = await get(`${base}/pagina-que-nao-existe-${Date.now()}/`);
 check(missing.status === 404, 'página inexistente responde 404', `veio ${missing.status}`);
 for (const hidden of ['/_redirects', '/_headers', '/.nojekyll']) {

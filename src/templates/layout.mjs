@@ -106,11 +106,25 @@ const breadcrumbJsonLd = (site, items) => ({
   })),
 });
 
+// "EquimedPR Soluções Médicas": the legal name without "Ltda.". Never "Equimed" alone, which is another company.
+const brandFullName = (site) => site.legalName.replace(/\s+Ltda\.?$/, '');
+
+// Site name in Google results (read from the home page only); without it Google shows the bare domain.
+const websiteJsonLd = (site) => ({
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  alternateName: [brandFullName(site), new URL(site.url).hostname.replace(/^www\./, '')],
+  url: `${site.url}/`,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': `${site.url}/#organization` },
+});
+
 const organizationJsonLd = (site) => ({
   '@type': ['MedicalBusiness', 'LocalBusiness'],
   '@id': `${site.url}/#organization`,
   name: site.name,
-  alternateName: site.shortName,
+  alternateName: brandFullName(site),
   legalName: site.legalName,
   url: site.url,
   logo: `${site.url}/assets/img/site/logo.svg`,
@@ -147,7 +161,7 @@ export function layout(ctx, page) {
   const { site } = ctx;
   const canonical = site.url + (page.canonical ?? page.path.replace(/404\.html$/, ''));
   const ogImage = site.url + (page.ogImage ?? '/assets/img/site/og-image.png');
-  const graph = [organizationJsonLd(site), page.breadcrumbs?.length && breadcrumbJsonLd(site, page.breadcrumbs), ...(page.jsonLd ?? [])].filter(Boolean);
+  const graph = [organizationJsonLd(site), page.path === '/' && websiteJsonLd(site), page.breadcrumbs?.length && breadcrumbJsonLd(site, page.breadcrumbs), ...(page.jsonLd ?? [])].filter(Boolean);
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   const an = site.analytics ?? {};
   const analyticsMeta = [an.ga4MeasurementId && `<meta name="x-ga4" content="${esc(an.ga4MeasurementId)}">`, an.metaPixelId && `<meta name="x-meta-pixel" content="${esc(an.metaPixelId)}">`].filter(Boolean).join('\n');
@@ -179,6 +193,8 @@ ${page.ogImage ? '' : '<meta property="og:image:width" content="1200">\n<meta pr
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${ogImage}">
 ${analyticsMeta}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/site/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/img/site/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/site/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">

@@ -1,6 +1,5 @@
 {
   "name": "EquimedPR",
-  "shortName": "Equimed",
   "legalName": "EquimedPR Soluções Médicas Ltda.",
   "tagline": "Soluções médicas: assistência técnica independente multimarcas em equipamentos médicos",
   "shortDescription": "Assistência técnica independente multimarcas para equipamentos médicos: manutenção, locação, venda e eletrônica. Stryker, ConMed, Linvatec, Karl Storz e equipamentos nacionais e chineses. Curitiba, PR.",
@@ -44,6 +43,7 @@
     "instagram": ""
   },
   "googleSiteVerification": "IoVo5RINm8X5juaFUB7-wmZSGnumpumbML3E1sDt_io",
+  "googleVerificationFile": "google571d88cd69efb553",
   "analytics": {
     "_comment": "Preencha para ativar. Vazio = nada é carregado. Os scripts só carregam após o consentimento de cookies.",
     "ga4MeasurementId": "",
