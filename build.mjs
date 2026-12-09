@@ -235,6 +235,8 @@ if (!basePath) {
       '  X-Content-Type-Options: nosniff',
       '  Referrer-Policy: strict-origin-when-cross-origin',
       '  X-Frame-Options: SAMEORIGIN',
+      // HSTS: after the first visit the browser goes straight to https for a year, without the http hop.
+      '  Strict-Transport-Security: max-age=31536000',
       '',
     ].join('\n'),
   );

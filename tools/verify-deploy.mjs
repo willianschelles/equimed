@@ -69,6 +69,7 @@ const robotsHeader = home.headers.get('x-robots-tag') ?? '';
 if (isPreview) check(robotsHeader.includes('noindex'), 'endereço workers.dev com X-Robots-Tag: noindex', `veio "${robotsHeader}"`);
 else check(home.status === 200 && !robotsHeader.includes('noindex') && !/<meta name="robots" content="noindex"/.test(homeHtml), 'home indexável (sem noindex)');
 check(home.headers.get('x-content-type-options') === 'nosniff', 'cabeçalhos de _headers aplicados');
+check(/max-age=\d{7,}/.test(home.headers.get('strict-transport-security') ?? ''), 'HSTS ativo', `veio "${home.headers.get('strict-transport-security')}"`);
 
 const robots = await get(`${base}/robots.txt`);
 check(robots.status === 200 && (await robots.text()).includes(`Sitemap: ${site.url}/sitemap.xml`), 'robots.txt com o sitemap');
