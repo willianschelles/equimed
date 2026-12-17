@@ -712,19 +712,10 @@ ${
 </div></section>`
     : ''
 }`;
-  const image = p.image ? `${site.url}/assets/img/products/${p.image}.webp` : `${site.url}/assets/img/site/og-image.png`;
+  // No Product/Offer markup on sale pages: prices are quoted on request, and Google rejects an Offer without
+  // a price (Search Console, Dec 2026: merchant listings and product snippets). Add it back only with real prices.
   const jsonLd = sells
-    ? [{
-        '@type': 'Product', name: fullName, image, description: p.summary,
-        ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
-        ...(p.model ? { model: p.model } : {}),
-        category: p.familyRef.name,
-        offers: {
-          '@type': 'Offer', availability: 'https://schema.org/InStock',
-          itemCondition: USED.has(p.condition) ? 'https://schema.org/RefurbishedCondition' : 'https://schema.org/NewCondition',
-          priceCurrency: 'BRL', seller: { '@id': `${site.url}/#organization` }, url: site.url + productUrl(p),
-        },
-      }]
+    ? []
     : [{ '@type': 'Service', name: `Manutenção de ${fullName}`, serviceType: 'Manutenção', provider: { '@id': `${site.url}/#organization` }, areaServed: { '@type': 'Country', name: 'Brasil' }, description: p.summary }];
   return {
     title, description, body, jsonLd,
